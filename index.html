@@ -64,8 +64,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .stats strong{font-size:clamp(30px,3.15vw,44px);letter-spacing:-.055em}
 .section h2{font-size:clamp(32px,5vw,60px);max-width:940px}
 .reveal-ready .reveal-item:not(.is-visible){opacity:0;transform:translateY(32px)}
-.reveal-ready h2.reveal-item:not(.is-visible){clip-path:inset(0 0 100% 0);transform:translateY(22px)}
-.reveal-ready h2.reveal-item{clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.2,.85,.25,1),opacity .7s,transform .85s cubic-bezier(.2,.85,.25,1)}
+.reveal-ready h2.reveal-item:not(.is-visible){clip-path:none;transform:translateY(24px)}
+.reveal-ready h2.reveal-item{clip-path:none;transition:opacity .7s,transform .85s cubic-bezier(.2,.85,.25,1)}
 .project-card .project-links a{transition:background .2s,color .2s,transform .2s}.project-card .project-links a:hover{transform:translateY(-2px);background:#c2ff80;color:#102117}
 .project-card .tags span,.skill-box .tags span{transition:background .2s,border-color .2s,color .2s}.project-card .tags span:hover,.skill-box .tags span:hover{border-color:#c2ff8090;background:#29482a;color:#e7ffce}
 @media(max-width:900px){.hero{grid-template-columns:1fr 1fr;min-height:auto;padding-block:58px 75px}.hero h1{font-size:clamp(41px,6.5vw,69px)}.hero-role{font-size:20px}}
