@@ -48,19 +48,58 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-width:680px){.hero{padding-top:42px;padding-bottom:64px}.hero h1{font-size:clamp(40px,10vw,60px)}.hero:before{width:100%;right:0;top:21%}.section{padding-block:55px 35px}.section:after{left:18px;right:18px}.spot-copy{padding:23px}.project-card{padding:20px}.scroll-cue{left:18px;bottom:15px}.nav-links a:after{display:none}.hero-role{min-height:2.4em}.contact{border-radius:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal-ready .reveal-item{opacity:1!important;transform:none!important}.role-cycle:after{display:none}}
 @media print{body{background:white!important}.scroll-progress,.scroll-cue{display:none!important}.reveal-item,.hero-copy>*{opacity:1!important;transform:none!important;animation:none!important}.hero h1 em{-webkit-text-fill-color:#285225!important;color:#285225!important}.hero-role .role-cycle{color:#285225!important}.hero-role .role-cycle:after{display:none}.section:after{display:none}.hero{min-height:0}.section{padding-block:22px 8px}.project-card,.skill-box,.focus article,.education,.credential,.leadership-grid article{box-shadow:none!important;background:white!important}.tags span{background:white!important;color:#333!important}}
+/* Motion and editorial refinement: a distinct engineering identity. */
+.hero{grid-template-columns:1.12fr .88fr;gap:clamp(22px,5vw,68px);min-height:calc(100svh - 74px);padding-block:70px 82px}
+.hero h1{font-size:clamp(44px,6.5vw,90px);letter-spacing:-.068em;line-height:.99}
+.hero h1 .name-line{padding-bottom:.11em;margin-bottom:-.07em}
+.hero-role{display:block;min-height:2.9em;line-height:1.35;font-size:clamp(20px,2.25vw,28px);font-weight:650;margin-bottom:6px}
+.hero-role .role-prefix{color:#a9bcb0}.hero-role .role-cycle{display:inline;color:#c2ff80;overflow-wrap:anywhere}
+.hero-copy .hero-description{font-size:17px;max-width:580px}
+.hero-visual{border-radius:24px;box-shadow:0 40px 110px #0009,0 0 70px #a5fa7a19;overflow:hidden}
+.hero-visual .profile-identity{background:radial-gradient(ellipse at 12% 50%,#a3ff8015,transparent 55%);padding-block:27px}
+.monogram{position:relative;background:linear-gradient(145deg,#defbc0,#9bf4a3);box-shadow:0 0 35px #aaff7c27}
+.monogram:after{content:"";position:absolute;inset:-5px;border:1px solid #c2ff804a;border-radius:16px;animation:ring-breathe 3.4s ease-in-out infinite}
+@keyframes ring-breathe{50%{transform:scale(1.1);opacity:.25}}
+.stats div{min-height:108px;justify-content:center;background:linear-gradient(135deg,#2033279c,#0b18128c)}
+.stats strong{font-size:clamp(30px,3.15vw,44px);letter-spacing:-.055em}
+.section h2{font-size:clamp(32px,5vw,60px);max-width:940px}
+.reveal-ready .reveal-item:not(.is-visible){opacity:0;transform:translateY(32px)}
+.reveal-ready h2.reveal-item:not(.is-visible){clip-path:inset(0 0 100% 0);transform:translateY(22px)}
+.reveal-ready h2.reveal-item{clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.2,.85,.25,1),opacity .7s,transform .85s cubic-bezier(.2,.85,.25,1)}
+.project-card .project-links a{transition:background .2s,color .2s,transform .2s}.project-card .project-links a:hover{transform:translateY(-2px);background:#c2ff80;color:#102117}
+.project-card .tags span,.skill-box .tags span{transition:background .2s,border-color .2s,color .2s}.project-card .tags span:hover,.skill-box .tags span:hover{border-color:#c2ff8090;background:#29482a;color:#e7ffce}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1fr;min-height:auto;padding-block:58px 75px}.hero h1{font-size:clamp(41px,6.5vw,69px)}.hero-role{font-size:20px}}
+@media(max-width:680px){.hero{grid-template-columns:1fr;gap:24px;min-height:auto;padding-block:44px 62px}.hero h1{font-size:clamp(39px,10.5vw,64px)}.hero-role{min-height:2.7em;font-size:20px}.hero-copy .hero-description{font-size:16px}.stats div{min-height:96px}}
+@media(prefers-reduced-motion:reduce){.reveal-ready h2.reveal-item{clip-path:none!important}.hero-role{min-height:0}.monogram:after{animation:none!important}}
+@media print{.hero{min-height:0;display:block;padding:10px 0}.hero h1{font-size:35px}.hero-role{font-size:13px;min-height:0}.hero-role .role-prefix{color:#333}.hero-copy .hero-description{font-size:12px}.section h2{font-size:23px}.reveal-ready h2.reveal-item{clip-path:none!important}}
+/* Scroll-driven ambient gradient. The background smoothly blends to each section's palette. */
+:root{--theme-tint:32 96 65;--theme-highlight:168 251 130}
+body{background:#080d10;isolation:isolate}
+.theme-backdrop{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 95% 90% at 84% 12%,rgb(var(--theme-tint) / .54),transparent 73%),radial-gradient(ellipse 75% 85% at 3% 94%,rgb(var(--theme-tint) / .34),transparent 76%),linear-gradient(145deg,#0a1012,#080c10 56%,#10141c);transition:background-color .2s}
+body:before{z-index:-1;background-image:linear-gradient(rgb(var(--theme-highlight) / .035) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--theme-highlight) / .035) 1px,transparent 1px);mask-image:linear-gradient(#000,transparent 92%)}
+.header{background:#090f12e8;border-color:rgb(var(--theme-highlight) / .17)}
+.section .kicker,.contact .kicker{color:rgb(var(--theme-highlight))}
+.section h2 .accent{color:rgb(var(--theme-highlight))}
+.section:after{background:linear-gradient(90deg,transparent,rgb(var(--theme-highlight) / .28),transparent)}
+.scroll-progress{background:linear-gradient(90deg,#91ffc6,rgb(var(--theme-highlight)));box-shadow:0 0 12px rgb(var(--theme-highlight) / .74)}
+.project-card,.skill-box,.focus article,.education,.credential,.leadership-grid article{background:radial-gradient(ellipse at var(--mx,50%) var(--my,0%),rgb(var(--theme-tint) / .24),transparent 72%),linear-gradient(150deg,#172320,#10191a);border-color:rgb(var(--theme-highlight) / .17)}
+.project-card:hover,.skill-box:hover,.focus article:hover,.education:hover,.credential:hover,.leadership-grid article:hover{border-color:rgb(var(--theme-highlight) / .6)}
+.nav-links a.current{color:rgb(var(--theme-highlight))}.nav-links a:not(.nav-cta):after{background:rgb(var(--theme-highlight))}
+@media(prefers-reduced-motion:reduce){:root{--theme-tint:32 96 65;--theme-highlight:168 251 130}}
+@media print{.theme-backdrop{display:none!important}.section .kicker,.contact .kicker,.section h2 .accent{color:#285225!important}.project-card,.skill-box,.focus article,.education,.credential,.leadership-grid article{background:white!important;border-color:#bbb!important}}
 
 </style>
 </head>
 <body>
-<div class="scroll-progress" aria-hidden="true"></div>
+<div class="theme-backdrop" aria-hidden="true"></div><div class="scroll-progress" aria-hidden="true"></div>
 <header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#home"><span class="brand-mark">PM</span><span>prithvi<span class="accent">.dev</span></span></a><button class="menu" aria-label="Open navigation" aria-expanded="false">Menu</button><div class="nav-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#credentials">Certifications</a><a href="#contact" class="nav-cta">Contact</a></div></nav></header>
 <main id="home">
 <section class="hero wrap">
-<div class="hero-copy"><div class="availability"><span></span> Open to engineering opportunities</div><h1><span class="name-line"><span class="name-inner">Prithvi Raj</span></span><span class="name-line"><span class="name-inner">Kaushik <em>Metpally.</em></span></span></h1><p class="hero-role"><span style="color:inherit">I build in</span> <span class="role-cycle">AI &amp; Software Engineering</span></p><p class="hero-description">I build intelligent, practical systems at the intersection of computer science and real-world problems — from full-stack applications and AI models to connected medical-device prototypes.</p><div class="hero-actions"><a class="button primary" href="#projects">Explore my work</a><a class="button secondary" href="https://github.com/prithvirazz" target="_blank" rel="noopener noreferrer">GitHub</a><a class="button secondary" href="https://www.linkedin.com/in/prithvi-raj-metpally" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="hero-location">Hyderabad, India &nbsp;·&nbsp; M.Tech, IIT Hyderabad</div></div>
+<div class="hero-copy"><div class="availability"><span></span> Open to engineering opportunities</div><h1><span class="name-line"><span class="name-inner">Prithvi Raj</span></span><span class="name-line"><span class="name-inner">Kaushik <em>Metpally.</em></span></span></h1><p class="hero-role" aria-label="I build intelligent software, AI systems, data-driven insights, and connected medical devices."><span class="role-prefix" aria-hidden="true">I build</span> <span class="role-cycle" aria-hidden="true">intelligent software.</span></p><p class="hero-description">I build intelligent, practical systems at the intersection of computer science and real-world problems — from full-stack applications and AI models to connected medical-device prototypes.</p><div class="hero-actions"><a class="button primary" href="#projects">Explore my work</a><a class="button secondary" href="https://github.com/prithvirazz" target="_blank" rel="noopener noreferrer">GitHub</a><a class="button secondary" href="https://www.linkedin.com/in/prithvi-raj-metpally" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="hero-location">Hyderabad, India &nbsp;·&nbsp; M.Tech, IIT Hyderabad</div></div>
 <div class="hero-visual"><div class="panel-top"><span class="tiny-logo">PM</span><span>ENGINEERING PROFILE</span><span class="status">AVAILABLE</span></div><div class="profile-identity"><div class="monogram">P<span>M</span></div><div><strong>Engineering across disciplines.</strong><p>Computer Science + Medical Device Innovation</p></div></div><div class="signal-grid"><div class="signal"><b>AI / ML</b><small>Models &amp; intelligent systems</small><div class="signal-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="signal"><b>Software</b><small>End-to-end applications</small><div class="stack-bars"><i></i><i></i><i></i></div></div><div class="signal"><b>Data</b><small>Analysis &amp; dashboards</small><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="signal"><b>HealthTech</b><small>Connected device prototypes</small><div class="device-line"><i></i><i></i><i></i></div></div></div><div class="panel-foot"><span>BUILD · TEST · DEPLOY</span><small>Cross-disciplinary engineer</small></div></div>
 <a class="scroll-cue" href="#about">Scroll to explore</a>
 </section>
-<div class="stats wrap"><div><strong>2</strong><span>Engineering degrees</span></div><div><strong id="project-count">16</strong><span>Project portfolio</span></div><div><strong>5</strong><span>Certifications &amp; courses</span></div><div><strong>IIT-H</strong><span>M.Tech · 2026</span></div></div>
+<div class="stats wrap"><div><strong>2</strong><span>Engineering degrees</span></div><div><strong id="project-count">13</strong><span>Project portfolio</span></div><div><strong>5</strong><span>Certifications &amp; courses</span></div><div><strong>IIT-H</strong><span>M.Tech · 2026</span></div></div>
 <section id="about" class="section wrap about"><div><p class="kicker">ABOUT ME</p><h2>Build with purpose.<br><span class="muted">Think across boundaries.</span></h2><p class="lead">My background combines a B.Tech in Computer Science with an M.Tech in Medical Device Innovation from IIT Hyderabad.</p><p>I enjoy taking a problem from concept to implementation: defining requirements, working with data, developing models and APIs, building useful interfaces, and validating the result. My work spans AI/ML, web and mobile development, analytics, and embedded systems rather than being limited to a single domain.</p><p>I am interested in opportunities in AI and machine learning, software engineering, data science and analytics, and healthcare technology.</p></div><aside class="focus"><article><span class="focus-icon">AI</span><div><h3>Artificial intelligence</h3><p>Computer vision, deep learning, transformer-based systems and LLM applications.</p></div></article><article><span class="focus-icon">&lt;/&gt;</span><div><h3>Full-stack engineering</h3><p>Responsive interfaces, APIs, authentication, database integration and deployment.</p></div></article><article><span class="focus-icon">DB</span><div><h3>Data &amp; analytics</h3><p>Exploratory analysis, data cleaning, visualization and business intelligence.</p></div></article><article><span class="focus-icon">HW</span><div><h3>Healthcare technology</h3><p>Wearable prototyping, BLE, mobile applications and medical data workflows.</p></div></article></aside></section>
 <section id="projects" class="section wrap">
 <div class="section-header"><div><p class="kicker">SELECTED WORK</p><h2>Projects that <span class="accent">solve problems.</span></h2><p class="lead">Explore my engineering work, from deployed applications to research prototypes and academic analysis.</p></div><a class="text-link" href="https://github.com/prithvirazz?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories</a></div>
@@ -88,12 +127,7 @@ const projects=[
 {title:'Hospital Patient Records Analysis',cat:['data','health'],label:'Healthcare · SQL analytics',status:'Data project',description:'Relational analysis of hospital records across patients, encounters, procedures, payers and organizations.',highlights:['Created and validated relationships and an EER diagram.','Explored business questions using SQL query variants.'],tags:['MySQL','SQL','EER modeling','Data analysis'],repo:'Hospital-Patient-Records-SQL-Analysis'},
 {title:'Telecom Customer Churn Analysis',cat:['data'],label:'Business intelligence',status:'Data project',description:'Power BI report exploring customer demographics, service subscriptions, tenure, financial attributes and churn drivers.',highlights:['Prepared and transformed raw telecom data in Power Query.','Developed four analysis dashboards with slicers, cards and visual comparisons.'],tags:['Power BI','Power Query','Data visualization']},
 {title:'Online Retail Analytics',cat:['data'],label:'Business intelligence',status:'Data project',description:'Interactive reporting project using retail transaction data to understand sales patterns and customer behavior.',highlights:['Transformed raw data for dashboard analysis.','Created distinct report views, slicers and business-focused visuals.'],tags:['Power BI','Power Query','Data analysis']},
-{title:'Drowsiness Detection',cat:['ai','health'],label:'Computer vision',status:'Prototype',description:'Real-time driver drowsiness and yawn detection from facial landmarks.',highlights:['Eye and mouth aspect ratios with automatic calibration.','Audio alert triggered when detected conditions indicate drowsiness.'],tags:['Python','OpenCV','MediaPipe','Computer vision']},
 {title:'Smart Farming Simulator',cat:['software'],label:'Python · Object-oriented design',status:'Project',description:'Object-oriented simulation of a farm, crops, and soil sensor behavior.',highlights:['Watering, fertilizing, growth progression, and harvesting.','Simulated crop state across days and prevented invalid growth/harvest operations.'],tags:['Python','OOP','Jupyter'],repo:'Farming_Simulator_Python_OOP'},
-{title:'Textual Analysis',cat:['ai','data'],label:'Text analytics',status:'Repository',description:'Python-oriented text analytics project exploring textual data processing.',highlights:[],tags:['Python','Text analysis'],repo:'Textual-Analysis'},
-{title:'Iris Prediction API',cat:['ai','software'],label:'ML · API',status:'Repository',description:'Iris classification prediction project exposed through a FastAPI application.',highlights:[],tags:['Python','FastAPI','Machine learning'],repo:'Iris_Predictoin_FastAPI'},
-{title:'AlgoTrade Agent',cat:['software','data'],label:'Trading analytics',status:'Prototype',description:'Scanner and dashboard for exploring simple moving-average crossover signals.',highlights:['Designed signal-scanning and visualization logic.','Built as an exploratory technical project, not a trading performance claim.'],tags:['SMA','Dashboard','Technical analysis']},
-{title:'GenAI Agent',cat:['ai'],label:'Generative AI',status:'Private project',description:'A personal generative AI agent project exploring LLM-powered workflows.',highlights:[],tags:['Generative AI','LLM applications']}
 ];
 const skills=[
 ['Programming languages',['Python','JavaScript','SQL','HTML','CSS','Dart','Embedded C++']],
@@ -113,21 +147,38 @@ search.addEventListener('input',()=>display());document.getElementById('project-
 document.getElementById('skill-grid').innerHTML=skills.map(([name,items])=>`<article class="skill-box"><h3>${esc(name)}</h3><div class="tags">${items.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
 const menu=document.querySelector('.menu'),nav=document.querySelector('.nav-links');menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Menu'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}));
 document.getElementById('print').addEventListener('click',()=>{const old=selected,query=search.value;display('all','');window.print();display(old,query)});
-
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const roles = ['AI & Software Engineering','Data & Analytics','HealthTech Innovation','Full-stack Development'];
+  const phrases = ['intelligent software.','AI-powered systems.','data-driven insights.','connected medical devices.','full-stack applications.'];
   const role = document.querySelector('.role-cycle');
-  let roleIndex = 0, roleTimer;
-  if (!reduced.matches && role) setInterval(() => {
-    if (reduced.matches || document.hidden) return;
-    role.classList.add('changing');
-    clearTimeout(roleTimer);
-    roleTimer = setTimeout(() => {
-      role.textContent = roles[++roleIndex % roles.length];
-      role.classList.remove('changing');
-    }, 250);
-  }, 3000);
+  let phraseIndex = 0, letter = 0, deleting = false;
+  function type() {
+    if (!role) return;
+    if (reduced.matches) { role.textContent = phrases[0]; return; }
+    if (document.hidden) { setTimeout(type, 300); return; }
+    const phrase = phrases[phraseIndex];
+    letter += deleting ? -1 : 1;
+    role.textContent = phrase.slice(0, letter);
+    if (!deleting && letter === phrase.length) {
+      deleting = true; setTimeout(type, 2000);
+    } else if (deleting && letter === 0) {
+      deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; setTimeout(type, 170);
+    } else { setTimeout(type, deleting ? 29 : 65); }
+  }
+  if (!reduced.matches && role) setTimeout(() => { role.textContent = ''; type(); }, 750);
+  function animateCount(el) {
+    const target = Number(el.textContent.trim());
+    if (!Number.isFinite(target) || !el.textContent.trim()) return;
+    const started = performance.now();
+    const duration = 1050;
+    function draw(now) {
+      const progress = Math.min(1, (now-started)/duration);
+      el.textContent = Math.round(target * (1-Math.pow(1-progress,3)));
+      if (progress < 1 && !reduced.matches) requestAnimationFrame(draw);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(draw);
+  }
   const selectors = '.stats > div, .section .kicker, .section h2, .section > .lead, .section-header .lead, .about > div > p:not(.kicker), .focus article, .spotlight, .project-tools, .project-card, .skill-box, .learning, .education, .credential, .leadership-grid article, .contact > div, .contact > aside';
   let observer;
   const reveal = () => {
@@ -136,7 +187,7 @@ document.getElementById('print').addEventListener('click',()=>{const old=selecte
       if (el.classList.contains('reveal-item')) return;
       const parent = el.parentElement;
       const index = Array.from(parent.children).indexOf(el);
-      el.style.setProperty('--reveal-delay', Math.min(index % 3, 2) * 85 + 'ms');
+      el.style.setProperty('--reveal-delay', Math.min(index % 3, 2) * 125 + 'ms');
       el.classList.add('reveal-item');
       observer.observe(el);
     });
@@ -145,9 +196,10 @@ document.getElementById('print').addEventListener('click',()=>{const old=selecte
     observer = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) {
         e.target.classList.add('is-visible');
+        if (e.target.parentElement.classList.contains('stats')) { const number = e.target.querySelector('strong'); if (number) animateCount(number); }
         observer.unobserve(e.target);
       }
-    }), {threshold:0.08, rootMargin:'0px 0px -18px 0px'});
+    }), {threshold:0.065, rootMargin:'0px 0px -10px 0px'});
     document.documentElement.classList.add('reveal-ready');
     reveal();
     new MutationObserver(reveal).observe(document.querySelector('#project-grid'), {childList:true});
@@ -155,9 +207,37 @@ document.getElementById('print').addEventListener('click',()=>{const old=selecte
   const progress = document.querySelector('.scroll-progress');
   const sections = Array.from(document.querySelectorAll('main section[id]'));
   const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  // A scroll-linked palette, blended across section positions instead of abruptly switching colors.
+  const palette = [
+    ['.hero',[32,96,65],[168,251,130]],
+    ['#about',[25,76,107],[144,220,255]],
+    ['#projects',[66,43,121],[194,167,255]],
+    ['#skills',[20,90,97],[134,241,233]],
+    ['#education',[46,53,115],[174,189,255]],
+    ['#credentials',[104,66,37],[255,202,144]],
+    ['.leadership',[83,43,100],[226,177,246]],
+    ['#contact',[31,101,71],[157,248,178]]
+  ];
+  const colorStops = palette.map(([selector,tint,highlight]) => ({el:document.querySelector(selector),tint,highlight})).filter(stop=>stop.el);
+  const blend = (a,b,t) => a.map((channel,i)=>Math.round(channel+(b[i]-channel)*t)).join(' ');
+  function updateTheme() {
+    if (!colorStops.length || reduced.matches) return;
+    const stops = colorStops.map(stop => ({...stop,y:Math.max(0,stop.el.getBoundingClientRect().top+scrollY-innerHeight*.37)}));
+    let left=stops[0],right=stops[0];
+    for (const stop of stops) {
+      right=stop;
+      if (scrollY<=stop.y) break;
+      left=stop;
+    }
+    const t=Math.max(0,Math.min(1,(scrollY-left.y)/Math.max(1,right.y-left.y)));
+    const eased=t*t*(3-2*t);
+    document.documentElement.style.setProperty('--theme-tint',blend(left.tint,right.tint,eased));
+    document.documentElement.style.setProperty('--theme-highlight',blend(left.highlight,right.highlight,eased));
+  }
   let queued = false;
   function update() {
     queued = false;
+    updateTheme();
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = 'scaleX(' + (max > 0 ? Math.max(0, Math.min(1, scrollY/max)) : 0) + ')';
     const active = sections.filter(s => s.getBoundingClientRect().top <= innerHeight * .33).pop();
@@ -166,6 +246,8 @@ document.getElementById('print').addEventListener('click',()=>{const old=selecte
   function requestUpdate(){if(!queued){queued=true;requestAnimationFrame(update)}}
   addEventListener('scroll',requestUpdate,{passive:true});
   addEventListener('resize',requestUpdate,{passive:true});
+  document.querySelector('#project-grid').addEventListener('transitionend',requestUpdate);
+  if ('ResizeObserver' in window) new ResizeObserver(requestUpdate).observe(document.querySelector('main'));
   update();
   if (matchMedia('(pointer:fine)').matches && !reduced.matches) {
     document.addEventListener('pointermove', e => {
